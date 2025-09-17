@@ -1,0 +1,19 @@
+﻿@model List<MIC1.Models.Patient>
+
+@{
+    ViewData["Title"] = "Rechercher un Patient";
+}
+
+<h1>Rechercher un Patient</h1>
+
+<div class="mt-3">
+    @foreach (var patient in Model)
+    {
+        <a href="@Url.Action("AfficherDossiers", new { patientId = patient.Id })"
+           class="btn btn-outline-primary mr-2 mb-2">
+            @patient.Nom
+        </a>
+    }
+</div>
+
+<a href="@Url.Action("Index")" class="btn btn-secondary mt-3">Retour</a>

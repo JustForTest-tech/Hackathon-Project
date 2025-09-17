@@ -1,0 +1,34 @@
+﻿@model MIC1.Models.Patient
+
+@{
+    ViewBag.Title = "Dossiers du patient";
+}
+
+<h2>Dossiers du patient @Model.Nom</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Categorie</th>
+            <th>Nom du fichier</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var dossier in Model.Dossiers)
+        {
+            <tr>
+                <td>@dossier.Categorie</td>
+                <td>@dossier.FichierNom</td> <!-- Affichage du nom du fichier -->
+                <td>
+                    <!-- Lien pour télécharger le fichier -->
+                    <a href="@Url.Action("TelechargerFichier", "Dossier", new { dossierId = dossier.Id })">Télécharger</a>
+                    <!-- Lien pour supprimer le fichier -->
+                    <form method="post" action="@Url.Action("SupprimerFichier", "Dossier", new { dossierId = dossier.Id })">
+                        <button type="submit">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
